@@ -2,9 +2,9 @@
 
 export type Priced = { priceCents: number };
 
-/** The total of several prices. */
+/** The total of several prices; an empty list totals 0. */
 export function sumCents(items: Priced[]): number {
-  return items.map((item) => item.priceCents).reduce((total, cents) => total + cents);
+  return items.reduce((total, item) => total + item.priceCents, 0);
 }
 
 /** A percentage off, rounded to the nearest cent. */

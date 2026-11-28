@@ -24,11 +24,11 @@ const RATES: Record<string, Rate> = {
 export function createCatalogService(repository: CatalogRepository) {
   return {
     list(query: ProductQuery): ProductPage {
-      // One row past the page tells us whether another page exists.
+      // One row past the page tells us whether another page exists, and where it starts.
       const rows = repository.list({ ...query, limit: query.limit + 1 });
       const items = rows.slice(0, query.limit);
-      const hasMore = rows.length > query.limit;
-      return { items, nextCursor: hasMore ? (items.at(-1)?.id ?? null) : null };
+      const next = rows[query.limit];
+      return { items, nextCursor: next ? next.id : null };
     },
     get(slug: string): Product {
       const product = repository.findBySlug(slug);
@@ -40,7 +40,9 @@ export function createCatalogService(repository: CatalogRepository) {
       const product = repository.findBySlug(slug);
       if (!product) throw notFound("Product");
       const code = currency.toUpperCase();
-      const { perUsd, symbol } = RATES[code] as Rate;
+      const rate = RATES[code];
+      if (!rate) throw notFound("Currency");
+      const { perUsd, symbol } = rate;
       return { slug, currency: code, label: `${symbol}${((product.priceCents * perUsd) / 100).toFixed(2)}` };
     },
     /** Several products bought together, such as "?slugs=tow-float-20l,polarised-goggles". */

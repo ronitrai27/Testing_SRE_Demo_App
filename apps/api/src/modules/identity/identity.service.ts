@@ -8,6 +8,9 @@ export type Session = { token: string; expiresAt: Date; user: User };
 
 const hashToken = (token: string) => createHash("sha256").update(token).digest("base64url");
 
+/** The stored key of a session token, also used to look sessions up when signing out. */
+const sessionKey = (token: string) => createHash("sha256").update(token).digest("hex");
+
 export function createIdentityService(repository: IdentityRepository, sessionTtlHours: number) {
   // Verified against when the email is unknown, so both paths take the same time.
   const decoyHash = hashPassword(randomBytes(16).toString("hex"));
@@ -33,7 +36,7 @@ export function createIdentityService(repository: IdentityRepository, sessionTtl
       return openSession(user);
     },
     signOut(token: string): void {
-      repository.deleteSession(hashToken(token));
+      repository.deleteSession(sessionKey(token));
     },
     authenticate(token: string): User | undefined {
       return repository.findUserBySession(hashToken(token), new Date());

@@ -23,7 +23,7 @@ export function createIdentityRepository(db: Database) {
 
   return {
     findByEmail(email: string): UserRecord | undefined {
-      const row = byEmail.get(email);
+      const row = byEmail.get(email.trim().toLowerCase());
       return row && { ...UserSchema.parse(row), passwordHash: String(row.password_hash) };
     },
     /** Returns undefined when the email is already taken. */
