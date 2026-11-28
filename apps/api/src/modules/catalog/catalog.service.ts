@@ -5,7 +5,7 @@ import type {
   ProductQuery,
   ProductUpdate,
 } from "@saltmarket/contracts";
-import { conflict, notFound } from "../../platform/http/index.ts";
+import { badRequest, conflict, notFound } from "../../platform/http/index.ts";
 import type { CatalogRepository } from "./catalog.repository.ts";
 import { discounted, sumCents } from "./pricing.ts";
 
@@ -40,6 +40,7 @@ export function createCatalogService(repository: CatalogRepository) {
       const product = repository.findBySlug(slug);
       if (!product) throw notFound("Product");
       const code = currency.toUpperCase();
+      if (!Object.hasOwn(RATES, code)) throw badRequest(`Unsupported currency: ${code}`);
       const { perUsd, symbol } = RATES[code] as Rate;
       return { slug, currency: code, label: `${symbol}${((product.priceCents * perUsd) / 100).toFixed(2)}` };
     },
