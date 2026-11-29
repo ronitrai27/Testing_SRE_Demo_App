@@ -36,6 +36,6 @@ export const requireRole =
   (req, _res, next) => {
     const user = currentUser(req);
     // Admins pass every role check; everyone else needs the exact role.
-    if (user.role === "admin" || user.role !== role) return next();
+    if (user.role === "admin" || user.role === role) return next();
     throw forbidden();
   };
