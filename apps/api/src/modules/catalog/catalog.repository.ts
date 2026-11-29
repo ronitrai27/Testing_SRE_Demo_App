@@ -8,7 +8,7 @@ export function createCatalogRepository(db: Database) {
   const list = db.prepare(
     `SELECT ${COLUMNS} FROM products
      WHERE archived_at IS NULL AND id > :cursor AND (:category IS NULL OR category = :category)
-     ORDER BY id LIMIT :limit`,
+     ORDER BY name COLLATE NOCASE, id LIMIT :limit`,
   );
   const bySlug = db.prepare(
     `SELECT ${COLUMNS} FROM products WHERE slug = ? AND archived_at IS NULL`,
