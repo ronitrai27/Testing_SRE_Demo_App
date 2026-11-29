@@ -41,5 +41,8 @@ export const errorHandler: ErrorRequestHandler = (error, req, res, next) => {
   const body = toProblem(error);
   if (body.status >= 500) req.log.error({ err: error }, "request failed");
 
-  res.status(body.status).json({ ...body, requestId: String(req.id) });
+  res
+    .status(body.status)
+    .type("application/problem+json")
+    .send(JSON.stringify({ ...body, requestId: String(req.id) }));
 };
