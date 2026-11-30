@@ -66,7 +66,7 @@ export function createCatalogService(repository: CatalogRepository) {
     },
     /** Archived, not deleted: past orders still refer to the product. */
     archive(slug: string): void {
-      if (!repository.archive(slug, new Date())) throw notFound("Product");
+      if (!repository.archive(slug, Date.now())) throw notFound("Product");
     },
   };
 }
