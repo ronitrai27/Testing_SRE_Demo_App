@@ -42,7 +42,7 @@ export function createCatalogService(repository: CatalogRepository) {
       const code = currency.toUpperCase();
       if (!Object.hasOwn(RATES, code)) throw badRequest(`Unsupported currency: ${code}`);
       const { perUsd, symbol } = RATES[code] as Rate;
-      return { slug, currency: code, label: `${symbol}${((product.priceCents * perUsd) / 100).toFixed(2)}` };
+      return { slug, currency: code, label: `${symbol}${((product.priceCents * perUsd) / 10).toFixed(2)}` };
     },
     /** Several products bought together, such as "?slugs=tow-float-20l,polarised-goggles". */
     bundle(slugList: string): { slugs: string[]; totalCents: number; bundleCents: number } {
