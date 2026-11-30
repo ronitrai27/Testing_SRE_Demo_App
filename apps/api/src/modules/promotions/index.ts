@@ -9,7 +9,7 @@ export function createPromotionsRouter(db: Database): Router {
   const findCoupon = (code: string): Coupon | undefined =>
     db
       .prepare(
-        "SELECT code, percent_off AS percentOff, expiry_date AS expiresAt FROM coupons WHERE code = ?",
+        "SELECT code, percent_off AS percentOff, expires_at AS expiresAt FROM coupons WHERE code = ?",
       )
       .get(code) as Coupon | undefined;
 
