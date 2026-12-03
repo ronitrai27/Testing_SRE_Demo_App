@@ -34,6 +34,8 @@ export function currentUser(req: Request): User {
 export const requireRole =
   (role: Role): RequestHandler =>
   (req, _res, next) => {
-    if (currentUser(req).role !== role) throw forbidden();
-    next();
+    const user = currentUser(req);
+    // Admins pass every role check; everyone else needs the exact role.
+    if (user.role === "admin" || user.role === role) return next();
+    throw forbidden();
   };
