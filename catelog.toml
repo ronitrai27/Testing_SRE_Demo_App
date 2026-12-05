@@ -1,0 +1,23 @@
+# Catelog Agent Manifest
+schema_version = 1
+
+[agent]
+name = "Testing Agent"
+tagline = "A demo open-source agent for trying out Catelog registration"
+runtime = ["cli", "docker"]
+
+[maintainer]
+github = "ronirai27"
+name = "Roni Rai"
+
+[install]
+command = "docker compose up"
+prerequisites = ["Docker 24+", "Node.js 20+"]
+
+[stack]
+models = ["gpt-4o", "claude-sonnet"]
+frameworks = ["langgraph"]
+languages = ["typescript"]
+
+[requirements]
+env = ["OPENAI_API_KEY", "ANTHROPIC_API_KEY"]
